@@ -221,3 +221,24 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# CreditIQ project exclusions
+.venv/
+.env
+data/raw/
+data/processed/
+*.duckdb
+*.db
+_pycache_/
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+
+# Additional CreditIQ exclusions
+.venv-1/
+__pycache__/
+*.pyc
+*.log
+.env.*
+!.env.example
+outputs/

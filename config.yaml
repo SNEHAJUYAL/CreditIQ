@@ -1,0 +1,36 @@
+project:
+  name: CreditIQ
+  version: "0.1.0"
+  environment: development
+  purpose: educational_analytics
+
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  database: data/processed/creditiq.duckdb
+  outputs: outputs
+  reports: reports
+
+data:
+  start_year: 2012
+  end_year: 2015
+  loan_term_months: 36
+  currency: USD
+  funded_source: LendingClub
+  macroeconomic_source: FRED
+
+risk:
+  target_column: default_flag
+  positive_class: 1
+  negative_class: 0
+
+model:
+  random_state: 42
+  validation_strategy: chronological
+
+logging:
+  level: INFO
+
+governance:
+  production_use: false
+  live_credit_decisions: false
