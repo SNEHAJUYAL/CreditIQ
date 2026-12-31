@@ -1,0 +1,64 @@
+version: "1.0"
+
+dataset: accepted_loans
+
+processing:
+  sample_size: 10000
+  preserve_raw_data: true
+  output_format: parquet
+  block_on_critical_failure: true
+
+identifiers:
+  - id
+
+exclude_from_model:
+  - id
+  - url
+  - desc
+  - title
+  - pymnt_plan
+  - loan_status
+
+numeric_validation:
+  annual_inc:
+    minimum_exclusive: 0
+    invalid_action: flag
+
+  loan_amnt:
+    minimum_exclusive: 0
+    invalid_action: quarantine
+
+  dti:
+    minimum: 0
+    maximum: 100
+    invalid_action: flag_and_set_missing
+
+date_columns:
+  - issue_d
+  - earliest_cr_line
+
+target:
+  column: default_flag
+  source: loan_status
+
+  mapping:
+    Fully Paid: 0
+    Charged Off: 1
+
+  exclude_unresolved: true
+
+feature_engineering:
+  fico_midpoint: true
+  credit_history_years: true
+  loan_to_income: true
+  dti_anomaly_flag: true
+  term_months: true
+
+missing_values:
+  imputation_stage: model_training
+  preserve_missing_indicators: true
+
+audit:
+  enabled: true
+  report_path: outputs/cleaning_report.json
+  audit_path: outputs/cleaning_audit.csv

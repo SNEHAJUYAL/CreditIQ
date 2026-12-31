@@ -1,0 +1,110 @@
+version: "1.0"
+
+dataset: accepted_loans
+
+rules:
+
+  - id: DQ001
+    column: id
+    type: not_null
+    severity: critical
+    description: Loan ID must be present
+
+  - id: DQ002
+    column: id
+    type: unique
+    severity: critical
+    description: Loan ID must be unique
+
+  - id: DQ003
+    column: loan_amnt
+    type: greater_than
+    value: 0
+    severity: critical
+    description: Loan amount must be positive
+
+  - id: DQ004
+    column: funded_amnt
+    type: greater_than
+    value: 0
+    severity: critical
+    description: Funded amount must be positive
+
+  - id: DQ005
+    column: int_rate
+    type: between
+    minimum: 0
+    maximum: 100
+    inclusive: neither
+    severity: critical
+    description: Interest rate must be between 0 and 100
+
+  - id: DQ006
+    column: installment
+    type: greater_than
+    value: 0
+    severity: critical
+    description: Monthly installment must be positive
+
+  - id: DQ007
+    column: grade
+    type: allowed_values
+    values: ["A", "B", "C", "D", "E", "F", "G"]
+    severity: critical
+    description: Credit grade must be valid
+
+  - id: DQ008
+    column: term
+    type: allowed_values
+    values: ["36 months", "60 months"]
+    strip: true
+    severity: critical
+    description: Loan tenure must be recognised
+
+  - id: DQ009
+    column: annual_inc
+    type: greater_than
+    value: 0
+    severity: warning
+    description: Annual income should be positive
+
+  - id: DQ010
+    column: dti
+    type: between
+    minimum: 0
+    maximum: 100
+    inclusive: both
+    severity: warning
+    description: Investigate unusual debt-to-income ratios
+
+  - id: DQ011
+    column: delinq_2yrs
+    type: nonnegative_integer
+    severity: critical
+    description: Delinquency count must be a nonnegative integer
+
+  - id: DQ012
+    column: inq_last_6mths
+    type: nonnegative_integer
+    severity: critical
+    description: Inquiry count must be a nonnegative integer
+
+  - id: DQ013
+    column: fico_range_low
+    type: less_than_or_equal_column
+    reference_column: fico_range_high
+    severity: critical
+    description: Lower FICO boundary cannot exceed upper boundary
+
+  - id: DQ014
+    column: funded_amnt_inv
+    type: less_than_or_equal_column
+    reference_column: funded_amnt
+    severity: warning
+    description: Review investor funding exceeding total funding
+
+  - id: DQ015
+    column: loan_status
+    type: not_null
+    severity: critical
+    description: Loan status must be available

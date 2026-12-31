@@ -1,0 +1,41 @@
+project: CreditIQ
+
+version: "1.0"
+
+random_state: 42
+
+dataset:
+  source: data/processed/full/portfolio
+  target: default_flag
+  model_type: application
+  term_months: 36
+  minimum_resolution_rate: 0.99
+
+temporal_split:
+  train_start: "2011-01-01"
+  train_end: "2013-01-01"
+  validation_end: "2014-01-01"
+  test_end: "2015-01-01"
+
+logistic_regression:
+  max_iter: 2000
+  C: 1.0
+  solver: lbfgs
+
+random_forest:
+  n_estimators: 150
+  max_depth: 12
+  min_samples_leaf: 50
+  min_samples_split: 100
+  max_features: sqrt
+  n_jobs: 4
+
+evaluation:
+  primary_metric: roc_auc
+  secondary_metrics:
+    - average_precision
+    - brier_score
+    - log_loss
+    - ks_statistic
+    - gini
+

@@ -1,0 +1,40 @@
+project: CreditIQ
+
+version: "1.0"
+
+currency: USD
+
+population:
+  term_months: 36
+  training_start: "2011-01-01"
+  training_end: "2013-01-01"
+  evaluation_start: "2014-01-01"
+  evaluation_end: "2015-01-01"
+
+risk:
+  minimum_segment_defaults: 100
+  minimum_lgd: 0.0
+  maximum_lgd: 1.0
+  minimum_ead_ratio: 0.0
+  maximum_ead_ratio: 1.0
+
+scenarios:
+
+  optimistic:
+    annual_funding_cost: 0.035
+    annual_servicing_cost: 0.0075
+    acquisition_cost: 75
+    average_balance_ratio: 0.55
+
+  baseline:
+    annual_funding_cost: 0.05
+    annual_servicing_cost: 0.01
+    acquisition_cost: 125
+    average_balance_ratio: 0.55
+
+  adverse:
+    annual_funding_cost: 0.07
+    annual_servicing_cost: 0.015
+    acquisition_cost: 175
+    average_balance_ratio: 0.55
+

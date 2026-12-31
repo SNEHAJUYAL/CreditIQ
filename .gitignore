@@ -242,3 +242,55 @@ __pycache__/
 .env.*
 !.env.example
 outputs/
+
+# Database credentials
+.env
+.env.*
+!.env.example
+*.pgpass
+
+# Large datasets
+data/raw/
+data/processed/
+*.sqlite
+*.parquet
+
+# Trained models
+*.pkl
+*.joblib
+
+# CreditIQ GitHub publishing exclusions
+.venv*/
+venv*/
+.env
+.env.*
+!.env.example
+*.pgpass
+*.pem
+*.key
+
+# Local datasets and database files
+data/raw/
+data/processed/
+data/external/
+*.parquet
+*.duckdb
+*.sqlite
+*.db
+*.dump
+
+# Model binaries
+*.joblib
+*.pkl
+
+# Temporary files
+~$*
+.DS_Store
+__pycache__/
+.pytest_cache/
+*.log
+*.pyc
+
+# Generated outputs
+outputs/
+*.bak

@@ -1,0 +1,39 @@
+project: CreditIQ
+
+model_name: gradient_boosting
+model_version: "1.0.0"
+
+calibration: sigmoid
+
+prediction_target: observed_charge_off
+
+population:
+  loan_term_months: 36
+  loan_status:
+    - Fully Paid
+    - Charged Off
+
+training_period:
+  start: "2011-01-01"
+  end: "2012-12-31"
+
+calibration_period:
+  start: "2013-01-01"
+  end: "2013-06-30"
+
+calibration_evaluation:
+  start: "2013-07-01"
+  end: "2013-12-31"
+
+test_period:
+  start: "2014-01-01"
+  end: "2014-12-31"
+
+selection_criteria:
+  primary: log_loss
+  secondary: brier_score
+  discrimination: roc_auc
+
+validation_type: retrospective_temporal
+
+random_state: 42

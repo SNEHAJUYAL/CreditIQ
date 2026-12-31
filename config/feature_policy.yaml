@@ -1,0 +1,84 @@
+version: "1.0"
+
+target: default_flag
+
+metadata:
+  - id
+  - issue_d
+
+application_model:
+  numeric:
+    - loan_amnt
+    - annual_inc
+    - dti
+    - term_months
+    - fico_midpoint
+    - credit_history_years
+    - loan_to_income
+    - revolving_utilization
+    - delinq_2yrs
+    - inq_last_6mths
+    - open_acc
+    - pub_rec
+    - revol_bal
+    - total_acc
+    - mort_acc
+    - pub_rec_bankruptcies
+    - delinquency_flag
+    - high_inquiry_flag
+    - dti_anomaly_flag
+    - income_log
+    - loan_amount_log
+
+  categorical:
+    - home_ownership
+    - purpose
+    - emp_length
+    - application_type
+
+post_pricing_model:
+  additional_numeric:
+    - int_rate
+    - installment
+    - installment_to_income
+    - annual_payment_burden
+
+  additional_categorical:
+    - grade
+    - sub_grade
+
+prohibited_features:
+  - loan_status
+  - total_pymnt
+  - total_pymnt_inv
+  - total_rec_prncp
+  - total_rec_int
+  - total_rec_late_fee
+  - recoveries
+  - collection_recovery_fee
+  - last_pymnt_d
+  - last_pymnt_amnt
+  - next_pymnt_d
+  - last_credit_pull_d
+  - last_fico_range_high
+  - last_fico_range_low
+  - out_prncp
+  - out_prncp_inv
+  - hardship_flag
+  - debt_settlement_flag
+  - settlement_status
+  - settlement_amount
+  - is_resolved
+  - model_eligible
+  - outcome_category
+  - default_flag
+
+excluded_identifiers:
+  - id
+  - member_id
+  - url
+  - zip_code
+  - addr_state
+  - emp_title
+  - title
+  - desc
